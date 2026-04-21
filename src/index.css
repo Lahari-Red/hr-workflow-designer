@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #0f1117;
+  color: rgba(255,255,255,0.85);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── React Flow overrides ──────────────────────────────────────────────────────── */
+.react-flow__renderer {
+  background: transparent !important;
+}
+
+.react-flow__attribution {
+  background: transparent !important;
+}
+
+.react-flow__attribution a {
+  color: rgba(255,255,255,0.15) !important;
+  font-size: 9px;
+}
+
+.react-flow__edge-path {
+  stroke: rgba(255,255,255,0.18) !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: rgba(59,130,246,0.7) !important;
+}
+
+.react-flow__connection-path {
+  stroke: rgba(59,130,246,0.6) !important;
+}
+
+.react-flow__handle {
+  transition: background 0.15s, transform 0.15s;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.4);
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom-color: rgba(42,51,71,0.8) !important;
+  color: rgba(255,255,255,0.5) !important;
+  fill: rgba(255,255,255,0.5) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(255,255,255,0.05) !important;
+  color: rgba(255,255,255,0.9) !important;
+  fill: rgba(255,255,255,0.9) !important;
+}
+
+.react-flow__minimap-node {
+  rx: 4;
+  ry: 4;
+}
+
+/* ── Scrollbar styling ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ── Animations ────────────────────────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Node drag ghost ────────────────────────────────────────────────────────────── */
+[draggable="true"]:active {
+  opacity: 0.7;
+}
